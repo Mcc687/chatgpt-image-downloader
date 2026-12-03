@@ -23,6 +23,8 @@ powershell -ExecutionPolicy Bypass -File .\verify.ps1
 
 Verification checks the Manifest V3 metadata, confirms the UI and manifest versions match, runs JavaScript syntax checks, and compiles the native host to a temporary executable.
 
+It also runs the installer in Windows PowerShell 5.1 using temporary UTF-8 Chrome preferences and a Chinese extension path. Registry writes are captured by test functions, so this check leaves the installed helper registration intact.
+
 ## Manual browser test
 
 1. Load this repository folder as an unpacked extension.

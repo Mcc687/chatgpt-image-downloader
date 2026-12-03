@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 2.2.1 - 2026-12-03
+
+- Fixed extension ID detection in Windows PowerShell 5.1 by reading Chrome preferences as UTF-8.
+- Added an installer regression check with UTF-8 Chrome preferences and a Chinese extension path.
+- Included the installer regression check in local verification and GitHub Actions.
+
 ## 2.2.0 - 2026-10-16
 
 - Added a modern Windows Explorer-style folder picker with a legacy fallback.

@@ -230,7 +230,7 @@
     injectStyle();
     const button = document.createElement("button");
     button.id = BUTTON_ID;
-    button.dataset.extensionVersion = "2.2.0";
+    button.dataset.extensionVersion = "2.2.1";
     button.dataset.count = "";
     button.type = "button";
     button.title = "批量下载这组图片";

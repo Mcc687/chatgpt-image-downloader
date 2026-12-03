@@ -6,6 +6,8 @@ $RequiredFiles = @(
   "content.js",
   "background.js",
   "install-native-helper.cmd",
+  "native-host\install-native-helper.ps1",
+  "tests\install-native-helper.tests.ps1",
   "native-host\NativeHost.cs",
   "native-host\gpt-image-downloader-host.exe"
 )
@@ -37,6 +39,9 @@ if (-not $Node) {
 if ($LASTEXITCODE -ne 0) { throw "content.js syntax check failed." }
 & $Node.Source --check (Join-Path $Root "background.js")
 if ($LASTEXITCODE -ne 0) { throw "background.js syntax check failed." }
+
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Root "tests\install-native-helper.tests.ps1")
+if ($LASTEXITCODE -ne 0) { throw "Native helper installer regression check failed." }
 
 $TemporaryExe = Join-Path ([System.IO.Path]::GetTempPath()) ("gpt-image-downloader-host-{0}.test.exe" -f [Guid]::NewGuid().ToString("N"))
 try {

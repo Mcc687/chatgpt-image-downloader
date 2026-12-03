@@ -77,6 +77,10 @@ git pull
 
 确认已先在 Chrome 加载扩展，再运行 `install-native-helper.cmd`。如果移动了项目目录或重新加载后扩展 ID 变化，请再次运行安装脚本。
 
+### 安装时提示 `Could not detect the extension ID`
+
+2.2.1 修复了 Windows PowerShell 5.1 读取 Chrome 配置时的 UTF-8 编码问题。更新文件后重新运行 `install-native-helper.cmd`。如果仍出现提示，请核对 Chrome 加载的扩展文件夹与运行安装脚本的文件夹是否一致。
+
 ### 如何卸载
 
 1. 在 Chrome 扩展管理页移除扩展。

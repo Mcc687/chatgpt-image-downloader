@@ -24,7 +24,7 @@ if ([String]::IsNullOrWhiteSpace($ExtensionId)) {
     $PreferencesPath = Join-Path $ProfileDirectory.FullName "Secure Preferences"
     if (-not (Test-Path -LiteralPath $PreferencesPath -PathType Leaf)) { continue }
     try {
-      $Preferences = Get-Content -LiteralPath $PreferencesPath -Raw | ConvertFrom-Json
+      $Preferences = Get-Content -LiteralPath $PreferencesPath -Encoding UTF8 -Raw | ConvertFrom-Json
       foreach ($Setting in $Preferences.extensions.settings.PSObject.Properties) {
         $StoredPath = [string]$Setting.Value.path
         if ([String]::IsNullOrWhiteSpace($StoredPath)) { continue }
